@@ -1,0 +1,454 @@
+@import "tailwindcss";
+
+/*
+ * POSEY Design System
+ * Aesthetic: Genuine, crisp, editorial sports biomechanics lab.
+ * Palette: Black & White proportion anchored by Signal Blue (matching Posey logo).
+ * Dual-mode: Seamless Day (Light) & Night (Dark) via native color-scheme + light-dark().
+ */
+
+:root {
+  /* Raw tokens — Light (Day) */
+  --bg-light: #FFFFFF;
+  --surface-light: #F6F8FB;
+  --surface-2-light: #EEF2F7;
+  --surface-elevated-light: #FFFFFF;
+  --ink-light: #0A0D12;
+  --ink-muted-light: #4A5568;
+  --ink-subtle-light: #6B7688;
+  --border-light: rgba(10, 13, 18, 0.10);
+  --border-strong-light: rgba(10, 13, 18, 0.18);
+  --blue-light: #0066F5;
+  --blue-hover-light: #0052C7;
+  --blue-soft-light: rgba(0, 102, 245, 0.08);
+  --blue-border-light: rgba(0, 102, 245, 0.28);
+  --primary-btn-bg-light: #0A0D12;
+  --primary-btn-fg-light: #FFFFFF;
+  --primary-btn-hover-light: #0066F5;
+  --success-light: #15803D;
+  --warning-light: #B45309;
+  --danger-light: #DC2626;
+  --grid-line-light: rgba(10, 13, 18, 0.045);
+
+  /* Raw tokens — Dark (Night) */
+  --bg-dark: #07090D;
+  --surface-dark: #0E1219;
+  --surface-2-dark: #151B25;
+  --surface-elevated-dark: #121720;
+  --ink-dark: #F5F7FA;
+  --ink-muted-dark: #A0AAB8;
+  --ink-subtle-dark: #758094;
+  --border-dark: rgba(245, 247, 250, 0.10);
+  --border-strong-dark: rgba(245, 247, 250, 0.19);
+  --blue-dark: #338CFF;
+  --blue-hover-dark: #529FFF;
+  --blue-soft-dark: rgba(51, 140, 255, 0.13);
+  --blue-border-dark: rgba(51, 140, 255, 0.36);
+  --primary-btn-bg-dark: #F5F7FA;
+  --primary-btn-fg-dark: #07090D;
+  --primary-btn-hover-dark: #338CFF;
+  --success-dark: #34D399;
+  --warning-dark: #FBBF24;
+  --danger-dark: #F87171;
+  --grid-line-dark: rgba(245, 247, 250, 0.04);
+
+  /* Fallback defaults (light) */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-2: var(--surface-2-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-subtle: var(--ink-subtle-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --blue: var(--blue-light);
+  --blue-hover: var(--blue-hover-light);
+  --blue-soft: var(--blue-soft-light);
+  --blue-border: var(--blue-border-light);
+  --primary-btn-bg: var(--primary-btn-bg-light);
+  --primary-btn-fg: var(--primary-btn-fg-light);
+  --primary-btn-hover: var(--primary-btn-hover-light);
+  --success: var(--success-light);
+  --warning: var(--warning-light);
+  --danger: var(--danger-light);
+  --grid-line: var(--grid-line-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-2: var(--surface-2-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-subtle: var(--ink-subtle-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --blue: var(--blue-dark);
+    --blue-hover: var(--blue-hover-dark);
+    --blue-soft: var(--blue-soft-dark);
+    --blue-border: var(--blue-border-dark);
+    --primary-btn-bg: var(--primary-btn-bg-dark);
+    --primary-btn-fg: var(--primary-btn-fg-dark);
+    --primary-btn-hover: var(--primary-btn-hover-dark);
+    --success: var(--success-dark);
+    --warning: var(--warning-dark);
+    --danger: var(--danger-dark);
+    --grid-line: var(--grid-line-dark);
+  }
+
+  /* Modern adaptive tokens via light-dark() */
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-subtle: light-dark(var(--ink-subtle-light), var(--ink-subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --blue: light-dark(var(--blue-light), var(--blue-dark));
+    --blue-hover: light-dark(var(--blue-hover-light), var(--blue-hover-dark));
+    --blue-soft: light-dark(var(--blue-soft-light), var(--blue-soft-dark));
+    --blue-border: light-dark(var(--blue-border-light), var(--blue-border-dark));
+    --primary-btn-bg: light-dark(var(--primary-btn-bg-light), var(--primary-btn-bg-dark));
+    --primary-btn-fg: light-dark(var(--primary-btn-fg-light), var(--primary-btn-fg-dark));
+    --primary-btn-hover: light-dark(var(--primary-btn-hover-light), var(--primary-btn-hover-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+  }
+
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Native browser UI theming */
+  color-scheme: light dark;
+  accent-color: var(--blue);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: light-dark(#B6C0CE, #2B3444);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* Honor <meta name="color-scheme"> manual override (Day/Night/System) */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* Legacy WebKit scrollbar fallback */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Logo theme switching without relying on JS classes */
+.posey-logo-for-light {
+  display: block;
+}
+.posey-logo-for-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .posey-logo-for-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .posey-logo-for-dark {
+    display: block;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .posey-logo-for-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .posey-logo-for-dark {
+  display: block;
+}
+
+/* Theme toggle icon visibility */
+.theme-icon-sun,
+.theme-icon-moon {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-icon-moon {
+    display: inline-flex;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+
+/* Base layer */
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  min-height: 100svh;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background-color: var(--blue);
+  color: #FFFFFF;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural calibration grid */
+.bg-lab-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Viewfinder corner brackets — inspired by Posey's camera-frame logo mark */
+.viewfinder-card {
+  position: relative;
+  transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background-color 220ms ease;
+}
+.viewfinder-card::before,
+.viewfinder-card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-color: var(--blue);
+}
+.viewfinder-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--blue);
+  border-left: 2px solid var(--blue);
+  border-top-left-radius: 10px;
+  transform: translate(4px, 4px);
+}
+.viewfinder-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--blue);
+  border-right: 2px solid var(--blue);
+  border-bottom-right-radius: 10px;
+  transform: translate(-4px, -4px);
+}
+.viewfinder-card:hover {
+  border-color: var(--blue-border);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -16px rgba(0, 102, 245, 0.20);
+}
+.viewfinder-card:hover::before,
+.viewfinder-card:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Always-on quiet corner brackets for hero / camera frame */
+.brackets-frame {
+  position: relative;
+}
+.brackets-frame > .bracket-tl,
+.brackets-frame > .bracket-tr,
+.brackets-frame > .bracket-bl,
+.brackets-frame > .bracket-br {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--blue);
+  opacity: 0.72;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+.brackets-frame > .bracket-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 4px; }
+.brackets-frame > .bracket-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+.brackets-frame > .bracket-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+.brackets-frame > .bracket-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
+.brackets-frame:hover > .bracket-tl { transform: translate(-2px, -2px); opacity: 1; }
+.brackets-frame:hover > .bracket-tr { transform: translate(2px, -2px); opacity: 1; }
+.brackets-frame:hover > .bracket-bl { transform: translate(-2px, 2px); opacity: 1; }
+.brackets-frame:hover > .bracket-br { transform: translate(2px, 2px); opacity: 1; }
+
+/* Tactile hover pill / link underline */
+.nav-link-hover {
+  position: relative;
+  transition: color 180ms ease;
+}
+.nav-link-hover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-hover:hover::after {
+  transform: scaleX(1);
+}
+
+/* Primary button: black in light mode -> cobalt blue on hover; white in dark -> cobalt on hover */
+.btn-posey-primary {
+  background-color: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, color 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+.btn-posey-primary:hover:not(:disabled) {
+  background-color: var(--primary-btn-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -10px rgba(0, 102, 245, 0.55);
+}
+.btn-posey-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-posey-blue {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+.btn-posey-blue:hover:not(:disabled) {
+  background-color: var(--blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -10px rgba(0, 102, 245, 0.55);
+}
+
+.btn-posey-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.btn-posey-outline:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+  background-color: var(--blue-soft);
+  transform: translateY(-1px);
+}
+
+/* Native accessible <dialog> scroll containment (per modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--surface-elevated);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+dialog::backdrop {
+  background: rgba(7, 9, 13, 0.58);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  backdrop-filter: blur(4px);
+}
+
+/* Subtle keyframes */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.animate-live-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes gentle-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-enter {
+  animation: gentle-fade-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-live-dot {
+    animation: none;
+  }
+  .viewfinder-card,
+  .btn-posey-primary,
+  .btn-posey-blue,
+  .btn-posey-outline {
+    transition: none;
+  }
+}
+
+/* Surface helper classes */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+.surface-elevated {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+.text-ink { color: var(--ink); }
+.text-ink-muted { color: var(--ink-muted); }
+.text-ink-subtle { color: var(--ink-subtle); }
+.text-posey-blue { color: var(--blue); }
+.bg-posey-blue-soft { background-color: var(--blue-soft); }
+.border-posey { border-color: var(--border); }
+.border-posey-strong { border-color: var(--border-strong); }
+.border-posey-blue { border-color: var(--blue-border); }
+
+/* Recharts tooltip clean styling */
+.recharts-default-tooltip {
+  background-color: var(--surface-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 10px !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+}
